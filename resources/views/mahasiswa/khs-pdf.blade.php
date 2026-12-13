@@ -1,0 +1,11 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><style>
+body{font-family:DejaVu Sans,sans-serif;color:#14213D;font-size:11px}h1{text-align:center;margin-bottom:4px;color:#0F766E}p.identitas{text-align:center;margin:4px 0 18px;color:#475569}.ringkas{width:100%;margin-bottom:18px}.ringkas td{padding:8px;background:#ECFDF5;border:1px solid #A7F3D0}table{width:100%;border-collapse:collapse;margin:12px 0 20px}th,td{border:1px solid #CBD5E1;padding:7px;text-align:left}th{background:#14213D;color:#fff}h2{font-size:14px;color:#14213D;margin:18px 0 8px}.tanggal{text-align:right;color:#64748B;margin-top:26px}
+</style></head><body>
+<h1>Kartu Hasil Studi</h1><p class="identitas">SIMNILAI · Sistem Informasi Pengelolaan Nilai Mahasiswa</p>
+<p class="identitas"><strong>{{ $mahasiswa->nama }}</strong> · NIM {{ $mahasiswa->nim }} · {{ $mahasiswa->prodi }}</p>
+<table class="ringkas"><tr><td><strong>IPK sementara:</strong> {{ number_format($ipk,2) }}</td><td><strong>Tanggal cetak:</strong> {{ now()->format('d/m/Y') }}</td></tr></table>
+<h2>IPS per Semester</h2><table><tr><th>Semester</th><th>IPS</th></tr>@forelse($nilaiPerSemester as $item)<tr><td>{{ $item['semester']->tahun_ajaran }} {{ ucfirst($item['semester']->periode) }}</td><td>{{ number_format($item['ips'],2) }}</td></tr>@empty<tr><td colspan="2">Belum ada nilai untuk menghitung IPS.</td></tr>@endforelse</table>
+<h2>Daftar Hasil Studi</h2><table><tr><th>Semester</th><th>Kode</th><th>Mata Kuliah</th><th>SKS</th><th>Tugas</th><th>UTS</th><th>UAS</th><th>Nilai Akhir</th><th>Grade</th></tr>
+@forelse($riwayatKrs as $item)<tr><td>{{ $item->kelas->semester->tahun_ajaran }} {{ ucfirst($item->kelas->semester->periode) }}</td><td>{{ $item->kelas->mataKuliah->kode }}</td><td>{{ $item->kelas->mataKuliah->nama }}</td><td>{{ $item->kelas->mataKuliah->sks }}</td><td>{{ $item->nilai?->tugas ?? '—' }}</td><td>{{ $item->nilai?->uts ?? '—' }}</td><td>{{ $item->nilai?->uas ?? '—' }}</td><td>{{ $item->nilai?->nilai_akhir ?? 'Belum ada' }}</td><td>{{ $item->nilai?->grade ?? '—' }}</td></tr>@empty<tr><td colspan="9">Belum ada data KHS.</td></tr>@endforelse</table>
+<p class="tanggal">Dicetak pada {{ now()->format('d/m/Y') }}</p></body></html>

@@ -1,0 +1,4 @@
+@php $s = $semester ?? null; @endphp
+<label for="tahun_ajaran">Tahun Ajaran</label><input id="tahun_ajaran" name="tahun_ajaran" value="{{ old('tahun_ajaran', $s?->tahun_ajaran) }}" placeholder="2026/2027">@error('tahun_ajaran')<div class="galat">{{ $message }}</div>@enderror
+<label for="periode">Periode</label><select id="periode" name="periode" style="width:100%;padding:10px;border:1px solid #CBD5E1;border-radius:8px;font:inherit"><option value="">Pilih periode</option>@foreach(['ganjil' => 'Ganjil', 'genap' => 'Genap'] as $v => $label)<option value="{{ $v }}" @selected(old('periode', $s?->periode) === $v)>{{ $label }}</option>@endforeach</select>@error('periode')<div class="galat">{{ $message }}</div>@enderror
+<label style="display:flex;gap:8px;align-items:center"><input type="checkbox" name="is_aktif" value="1" style="width:auto" @checked(old('is_aktif', $s?->is_aktif))> Jadikan semester aktif</label>
